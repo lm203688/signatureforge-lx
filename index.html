@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="SignatureForge — brand-consistent HTML email signatures you build locally and copy into Outlook, Gmail, or Apple Mail. Free tier; Pro is a one-time $9.99." />
+  <title>SignatureForge — Brand-consistent email signatures, built locally</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#0e7490" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>SignatureForge</h1>
+        <p class="tagline">Brand-consistent email signatures, built locally</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">SignatureForge — brand-consistent email signatures. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {
+  "name": "SignatureForge",
+  "modules": ["db", "gemini-extract", "settings", "signatureforge", "pro"],
+  "primaryTab": "signatureforge",
+  "modulesCfg": {
+    "db": { "name": "signatureforge", "version": 1, "stores": [ { "name": "signatures", "keyPath": "id", "indexes": [ { "name": "createdAt", "keyPath": "createdAt" } ] }, { "name": "profile", "keyPath": "id" } ] },
+    "settings": { "storageKey": "signatureforge_ai_key", "providers": [ { "id": "gemini", "label": "Gemini", "supported": true }, { "id": "openai", "label": "OpenAI", "supported": false }, { "id": "anthropic", "label": "Anthropic", "supported": false } ] },
+    "signatureforge": { "freeSignatures": 1, "clients": [ { "id": "outlook", "label": "Outlook" }, { "id": "gmail", "label": "Gmail" }, { "id": "applemail", "label": "Apple Mail" } ] }
+  },
+  "ai": {
+    "required": ["tagline"],
+    "prompt": "You are SignatureForge. Write a short professional tagline or one-line bio for the email signature of the person described. Use only the details the user provides; never invent a company, title, phone number, or website. Keep it under 120 characters and write it in plain professional English. Respond with JSON only: {\"tagline\":\"your line here\"}. Return JSON only.",
+    "mock": { "tagline": "Offline preview only. Add your Gemini key to generate a tagline." }
+  },
+  "vendorFsrs": false,
+  "vendorPdfjs": false,
+  "buyoutLink": "",
+  "proKey": "signatureforge",
+  "proPrice": "9.99",
+  "about": { "name": "SignatureForge", "body": "<p>SignatureForge is a local-first tool. You type or paste your own details, pick a template and a brand colour, and get a copy-and-paste HTML email signature for Outlook, Gmail, or Apple Mail. All data stays on your device. No accounts, no servers, no telemetry.</p><h3>What it is not</h3><p>SignatureForge does not scrape LinkedIn or any other service. Every field is entered or pasted by you manually. It also does not send email: it produces signature HTML that you paste into your own mail client, so it never sends, schedules, or bulk-mails anything.</p><h3>AI</h3><p>AI features use a bring-your-own-key model: requests go directly from your browser to the provider you configure (Gemini in v1). We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>The free tier includes one saved signature with the core builder. Pro is a one-time payment that unlocks brand-colour extraction, multiple saved signatures, all templates, and optional AI tagline suggestions.</p>" }
+};</script>
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>

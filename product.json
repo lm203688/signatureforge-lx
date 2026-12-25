@@ -1,0 +1,37 @@
+{
+  "name": "SignatureForge",
+  "shortName": "SigForge",
+  "tagline": "Brand-consistent email signatures, built locally",
+  "description": "Type or paste your own details, pick a template and a brand colour, and get a copy-and-paste HTML email signature for Outlook, Gmail, or Apple Mail. Local-first: everything stays on your device. No servers, no accounts, no telemetry. Pro is a one-time $9.99.",
+  "theme": "#0e7490",
+  "category": "Productivity",
+  "price": 9.99,
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "signature",
+  "free": { "text": "Build and save one signature with the core builder (manual entry, colour picker, classic and minimal templates)", "aiLimit": "1 saved signature" },
+  "pro": { "text": "Everything in Free, brand-colour extraction from your logo, unlimited saved signatures, all templates, and optional AI tagline suggestions", "price": "$9.99 once" },
+  "features": ["Type or paste your own details — SignatureForge never scrapes LinkedIn or any other service", "Brand-consistent colour: pick a colour or extract it automatically from your logo (on your device)", "Three self-built, Outlook-compatible HTML signature templates", "One-click copy for Outlook, Gmail, and Apple Mail (HTML paste)", "Save and manage multiple signatures locally (Pro)", "Optional one-line tagline suggestion with your own Gemini key (Pro)", "All data stays on your device (IndexedDB, offline first)", "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"],
+  "facts": [
+    { "label": "Input", "value": "Manual entry or paste only; no automatic LinkedIn or profile scraping" },
+    { "label": "Output", "value": "Signature HTML you paste yourself; the app never sends or schedules email" },
+    { "label": "Brand colour", "value": "Pick manually or extract from your logo entirely on your device (Pro)" },
+    { "label": "Price", "value": "$9.99 one-time (Pro); Free tier with 1 saved signature" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": { "title": "SignatureForge vs subscription tools", "headers": ["SignatureForge", "Subscription tools"], "rows": [["$9.99 once", "$5-15/month"], ["100% on-device", "Cloud account required"], ["Manual entry, no scraping", "May import your profile automatically"]] },
+  "faq": [
+    { "q": "Does SignatureForge import my details automatically?", "a": "No. SignatureForge never scrapes LinkedIn or any other service. Every field is entered or pasted by you manually, so you always control exactly what is in your signature." },
+    { "q": "Does SignatureForge send email?", "a": "No. It only produces signature HTML that you copy into your own mail client. It does not send, schedule, or bulk-mail anything." },
+    { "q": "Where is my data stored?", "a": "On your device in IndexedDB. Nothing is uploaded to us, and the app works offline." },
+    { "q": "How does brand-colour extraction work?", "a": "You attach a logo and the app samples it on your device to find its dominant brand colour. The logo is stored only in your local browser. Extraction is a Pro feature." },
+    { "q": "Is there a free version?", "a": "Yes - you can build and save one signature with the core builder. Pro unlocks brand-colour extraction, unlimited saved signatures, all templates, and optional AI tagline suggestions." },
+    { "q": "How much is Pro?", "a": "$9.99 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + a fully on-device tool + manual-entry, no-scraping privacy.",
+  "keywords": ["email signature", "signature generator", "brand signature", "html signature", "outlook signature", "gmail signature", "apple mail signature", "local", "offline", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "SignatureForge: brand-consistent email signatures, built locally, $9.99 once.",
+  "ai": "Google Gemini (bring your own key, optional)",
+  "crossLinks": []
+}
