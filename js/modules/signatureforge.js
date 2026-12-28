@@ -173,13 +173,12 @@ function makeSignatureForge(ctx) {
   const FREE_MAX = cfg.freeSignatures == null ? 1 : cfg.freeSignatures;
   const clients = cfg.clients || [];
   const db = ctx.db;
-  const pro = ctx.pro;
 
   const state = { fields: {}, template: 'classic', html: '', logoName: '' };
 
   const api = {
     state,
-    isPro: () => Boolean(pro && pro.isPro && pro.isPro()),
+    isPro: () => Boolean(ctx.pro && ctx.pro.isPro && ctx.pro.isPro()),
     count: () => db.getAll('signatures').then((rows) => rows.length),
     canSave: () => Promise.resolve(api.isPro() || 0),
     save: async (fields) => {
