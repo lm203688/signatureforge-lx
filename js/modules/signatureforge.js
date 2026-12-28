@@ -171,6 +171,7 @@ function fallbackCopy(text) {
 function makeSignatureForge(ctx) {
   const cfg = (ctx.config && ctx.config.signatureforge) || {};
   const FREE_MAX = cfg.freeSignatures == null ? 1 : cfg.freeSignatures;
+  const clients = cfg.clients || [];
   const db = ctx.db;
   const pro = ctx.pro;
 
@@ -178,9 +179,9 @@ function makeSignatureForge(ctx) {
 
   const api = {
     state,
-    freeMax: FREE_MAX,
     isPro: () => Boolean(pro && pro.isPro && pro.isPro()),
     count: () => db.getAll('signatures').then((rows) => rows.length),
+    canSave: () => Promise.resolve(api.isPro() || 0),
     save: async (fields) => {
       const n = await api.count();
       if (!api.isPro() && n >= FREE_MAX) {
@@ -287,7 +288,7 @@ function renderBuilder(el) {
 
     '<div class="panel">' +
       '<h3>Preview</h3>' +
-      '<div data-x="preview" style="border:1px solid var(--line);border-radius:8px;padding:16px;background:#ffffff;color:#333333;">' +
+      '<div data-x="previewbox" style="border:1px solid var(--line);border-radius:8px;padding:16px;background:#ffffff;color:#333333;">' +
       '<p class="muted small">Fill in your details and press "Build preview".</p>' +
       '</div>' +
     '</div>' +
@@ -378,7 +379,7 @@ function renderBuilder(el) {
     const f = fields();
     if (!f.name && !f.email) return;
     state.html = api.build(f);
-    q('preview').innerHTML = state.html;
+    q('previewbox').innerHTML = state.html;
     if (q('colorhex').value) q('colorhex').value = f.color;
   }
 
@@ -412,8 +413,8 @@ function renderBuilder(el) {
   async function listHistory() {
     const rows = (await api.all()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     q('count').textContent = rows.length
-      ? rows.length + ' signature(s) on this device. Free tier includes ' + api.freeMax + ' saved signature' + (api.freeMax === 1 ? '' : 's') + '.'
-      : 'No signatures saved yet. Free tier includes ' + api.freeMax + ' saved signature.';
+      ? rows.length + ' signature(s) on this device. Free tier includes ' + api.state.freeMax + ' saved signature' + (api.state.freeMax === 1 ? '' : 's') + '.'
+      : 'No signatures saved yet. Free tier includes ' + api.state.freeMax + ' saved signature.';
     const list = q('list');
     list.innerHTML = rows.length ? '' : '<p class="empty">Nothing saved yet.</p>';
     for (const r of rows) {
@@ -459,5 +460,6 @@ function renderBuilder(el) {
     refresh();
   }
 
+  api.state.freeMax = api.state.freeMax || (cfg.freeSignatures == null ? 1 : cfg.freeSignatures);
   listHistory();
 }
